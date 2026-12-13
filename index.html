@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>الحكيم للخدمات التجارية وبوابة الحسابات</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1120;--surface:#111827;--raised:#1e293b;--text:#f8fafc;--muted:#94a3b8;--blue:#0ea5e9;--green:#10b981;--red:#ef4444;--border:#334155}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(#090e1a,var(--bg));color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+    .container{max-width:1100px;margin:auto;padding:16px}header,.card,.stat,.service{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+    header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}.brand h1{font-size:1.3rem;margin:0}.badge{display:inline-block;color:#38bdf8;background:#0c3144;border:1px solid #155e75;padding:1px 9px;border-radius:20px;font-size:.85rem}.muted,label{color:var(--muted)}.owner{font-size:.9rem;margin-top:5px}
+    nav,.actions,.stats,.grid,.services{display:grid;gap:10px}.tabs{grid-template-columns:repeat(3,1fr);margin-bottom:16px}.tabs button,.btn{border:1px solid var(--border);border-radius:10px;padding:10px 13px;background:var(--raised);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}.tabs button.active,.primary{background:var(--blue);border-color:var(--blue);color:white}.success{background:var(--green);color:#052e16}.danger{color:#fca5a5;border-color:#7f1d1d}.actions{display:flex;flex-wrap:wrap}.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}.stat{margin:0;background:var(--raised);padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:1.2rem}.grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.card h2{font-size:1.08rem;margin:0 0 12px}.services{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.service{margin:0;background:var(--raised)}.service h3{margin:0 0 5px;color:#38bdf8;font-size:1rem}.service p{margin:0;color:var(--muted);font-size:.9rem}
+    label{display:block;font-size:.9rem;margin:0 0 5px}input,textarea{width:100%;margin:0 0 11px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--raised);color:var(--text);font:inherit}textarea{resize:vertical}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--border);font-size:.9rem}th{background:var(--raised);color:var(--muted)}tr:last-child td{border:0}.pill{border-radius:20px;padding:2px 8px;font-size:.8rem}.debt{color:#fca5a5;background:#451a1a}.clear{color:#6ee7b7;background:#064e3b}.link{overflow-wrap:anywhere;color:#7dd3fc;background:var(--raised);padding:10px;border:1px dashed #38bdf8;border-radius:8px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:18px;right:18px;margin:auto;max-width:440px;padding:12px;background:#0f172a;border:1px solid var(--blue);border-radius:10px;text-align:center}.print{float:left}
+    @media(max-width:600px){.tabs{grid-template-columns:1fr}.container{padding:10px}header{padding:14px}}@media print{body{background:white;color:black}header,nav,.no-print{display:none!important}.card,.stat,.service{background:white;color:black;border:1px solid #ccc}}
+  </style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <div class="brand">
+      <h1>الحكيم للخدمات التجارية وبوابة الحسابات <span class="badge">www.alhkym.com</span></h1>
+      <div class="owner muted">المسؤول: <strong>عمر ناجي صالح على الحكيم</strong> | الهاتف: <strong>777080468</strong> | العنوان: <strong>العرافه</strong></div>
+    </div>
+    <div class="actions no-print">
+      <a class="btn success" href="tel:777080468">اتصال: 777080468</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/967777080468">واتساب</a>
+      <button class="btn" onclick="print()">طباعة / PDF</button>
+    </div>
+  </header>
+  <nav class="tabs no-print">
+    <button class="active" data-tab="portal">إدارة الديون والروابط</button>
+    <button data-tab="website">واجهة الموقع</button>
+    <button data-tab="customer">كشف حساب عميل</button>
+  </nav>
+  <section id="portal">
+    <div class="stats">
+      <div class="stat"><small>عدد العملاء المسجلين</small><strong id="count">٠</strong></div>
+      <div class="stat"><small>إجمالي الأرصدة المستحقة</small><strong id="total" style="color:#fca5a5">٠</strong></div>
+      <div class="stat"><small>العملاء المسددون / رصيد صفر</small><strong id="cleared" style="color:#6ee7b7">٠</strong></div>
+      <div class="stat"><small>آخر تحديث للبيانات</small><strong id="updated">—</strong></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>1. استيراد نسخة احتياطية</h2>
+        <label for="backup">اختر ملف نسخة احتياطية JSON</label><input id="backup" type="file" accept=".json,application/json">
+        <label for="paste">أو الصق محتوى JSON هنا</label><textarea id="paste" rows="4" placeholder="الصق محتوى JSON هنا..."></textarea>
+        <div class="actions">
+          <button class="btn primary" id="import">استيراد البيانات</button>
+          <button class="btn" id="export">تصدير نسخة JSON</button>
+          <button class="btn" id="sample">بيانات تجريبية</button>
+        </div><p id="status" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>2. إضافة أو تحديث حساب عميل</h2>
+        <div class="grid">
+          <div><label for="cid">رقم الحساب / المعرّف</label><input id="cid" placeholder="مثال: 101"></div>
+          <div><label for="name">اسم العميل</label><input id="name" placeholder="الاسم الكامل"></div>
+          <div><label for="phone">رقم الهاتف (اختياري)</label><input id="phone" placeholder="77..."></div>
+          <div><label for="balance">الرصيد الحالي (مدين)</label><input id="balance" type="number" step="any" placeholder="0"></div>
+        </div>
+        <label for="notes">ملاحظات / تفاصيل آخر عملية</label><input id="notes" placeholder="مثال: سداد جزئي أو مشتريات">
+        <button class="btn success" id="save">حفظ / تحديث العميل</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="actions" style="justify-content:space-between;align-items:center">
+        <h2>3. سجل العملاء وروابطهم</h2><input id="search" type="search" placeholder="ابحث بالاسم أو رقم الحساب..." style="max-width:300px">
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>المعرّف</th><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th>الحالة</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div id="link-panel" class="hidden" style="margin-top:14px"><label>الرابط الفردي للعميل:</label><div class="link" id="link-text"></div><div class="actions" style="margin-top:8px"><button class="btn primary" id="copy">نسخ الرابط</button><button class="btn" id="preview">معاينة كشف العميل</button></div></div>
+    </div>
+  </section>
+  <section id="website" class="hidden">
+    <div class="card"><h2>مرحباً بكم في موقع www.alhkym.com</h2>
+      <p class="muted">منصة تعريفية وبوابة متابعة الحسابات بإدارة <strong>عمر ناجي صالح على الحكيم</strong> في <strong>العرافه</strong>.</p>
+      <div class="services">
+        <article class="service"><h3>المواد الزراعية والأسمدة</h3><p>توفير مستلزمات الزراعة والمبيدات والأسمدة وفق احتياج المزارعين والمحاصيل في المنطقة.</p></article>
+        <article class="service"><h3>المواد الغذائية والاحتياجات اليومية</h3><p>تأمين السلع الغذائية الأساسية والمواد الاستهلاكية اليومية للأسرة والمتاجر.</p></article>
+        <article class="service"><h3>المشتقات والقطع والإلكترونيات</h3><p>خدمات ومستلزمات تشغيلية وقطع غيار وأدوات إلكترونية ومتابعة حسابات العملاء بوضوح.</p></article>
+        <article class="service"><h3>التواصل والمتابعة المباشرة</h3><p>للاستفسار: الهاتف <strong>777080468</strong> — العنوان: <strong>العرافه</strong>.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="customer" class="hidden">
+    <div class="card"><button class="btn print no-print" onclick="print()">طباعة / حفظ PDF</button><h2>كشف حساب عميل — www.alhkym.com</h2><p class="muted">بإدارة: عمر ناجي صالح على الحكيم | العرافه | هاتف: 777080468</p><div id="statement" class="muted">افتح رابط عميل مولّد أو اختر عميلاً لعرض كشف الحساب هنا.</div></div>
+  </section>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+  const KEY="alhkym_debt_portal_v2";
+  let state={updatedAt:"",currency:"",customers:[]}, selected=null, generated="";
+  const $=id=>document.getElementById(id);
+  const toast=msg=>{const el=$("toast");el.textContent=msg;el.classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add("hidden"),3200)};
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const amount=n=>`${Number(n||0).toLocaleString("ar-YE")}${state.currency?" "+esc(state.currency):""}`;
+  function save(){state.updatedAt=new Date().toLocaleString("ar-YE",{hour12:true});localStorage.setItem(KEY,JSON.stringify(state));render()}
+  function render(){const cs=state.customers; $("count").textContent=cs.length.toLocaleString("ar-YE");$("total").textContent=amount(cs.reduce((s,c)=>s+Math.max(0,Number(c.balance)||0),0));$("cleared").textContent=cs.filter(c=>Number(c.balance)<=0).length.toLocaleString("ar-YE");$("updated").textContent=state.updatedAt||"لم يتم الاستيراد بعد";const q=$("search").value.trim().toLowerCase();const found=cs.filter(c=>[c.name,c.id,c.phone,c.notes].some(v=>String(v||"").toLowerCase().includes(q)));$("rows").innerHTML=found.length?found.map(c=>`<tr><td>${esc(c.id)}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone||"—")}</td><td><strong>${amount(c.balance)}</strong></td><td><span class="pill ${Number(c.balance)<=0?"clear":"debt"}">${Number(c.balance)<=0?"مسدد":"مستحق"}</span></td><td>${esc(c.notes||"—")}</td><td class="no-print"><button class="btn primary" data-link="${esc(c.id)}">توليد رابط</button> <button class="btn danger" data-delete="${esc(c.id)}">حذف</button></td></tr>`).join(""):`<tr><td colspan="7" style="text-align:center">لا توجد سجلات مطابقة. استورد نسخة احتياطية أو أضف عميلاً.</td></tr>`}
+  function tab(name){document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hidden",s.id!==name));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name))}
+  function showCustomer(c){selected=c;const clear=Number(c.balance)<=0;const tx=Array.isArray(c.transactions)?c.transactions:[];$("statement").className="";$("statement").innerHTML=`<div class="stats"><div class="stat"><small>اسم العميل</small><strong>${esc(c.name)}</strong></div><div class="stat"><small>المعرّف</small><strong>${esc(c.id)}</strong></div><div class="stat"><small>الرصيد الحالي</small><strong style="color:${clear?"#6ee7b7":"#fca5a5"}">${amount(c.balance)}</strong></div><div class="stat"><small>حالة الحساب</small><strong>${clear?"مسدد / بدون متأخرات":"عليه رصيد مستحق"}</strong></div></div><article class="service"><h3>تفاصيل الحساب والعمليات</h3>${tx.length?`<div class="table-wrap"><table><thead><tr><th>النوع</th><th>المبلغ</th><th>البيان</th><th>التاريخ</th></tr></thead><tbody>${tx.map(t=>`<tr><td>${t.type==="payment"?"سداد":"مدين"}</td><td>${amount(t.amount)}</td><td>${esc(t.note||"—")}</td><td>${esc(t.dateStr||"—")}</td></tr>`).join("")}</tbody></table></div>`:`<p>${esc(c.notes||"لا توجد حركات تفصيلية مسجلة.")}</p>`}<p style="margin-top:12px">للاستفسار أو السداد: عمر ناجي صالح على الحكيم — هاتف: 777080468 — العنوان: العرافه</p></article>`;tab("customer")}
+  function importText(text){const data=JSON.parse(text.replace(/^\uFEFF/,""));let list=Array.isArray(data)?data:(Array.isArray(data.customers)?data.customers:null);if(Array.isArray(data.parties)){const tx=Array.isArray(data.transactions)?data.transactions:[];state.currency=data.settings?.currency||"";list=data.parties.map((p,i)=>{const mine=tx.filter(t=>String(t.partyId)===String(p.id)).sort((a,b)=>Number(a.date||0)-Number(b.date||0));let balance=0;for(const t of mine)balance+=String(t.type).toLowerCase()==="payment"?-Number(t.amount||0):Number(t.amount||0);return{id:String(p.id??i+1),name:String(p.name||`عميل ${i+1}`),phone:String(p.phone||""),balance,notes:String(p.notes||""),transactions:mine.map(t=>({type:t.type,amount:Number(t.amount||0),note:t.note||"",dateStr:t.date?new Date(Number(t.date)).toLocaleDateString("ar-YE"):""}))}})}if(!list)throw Error("لم يتم العثور على قائمة customers أو parties.");state.customers=list.map((c,i)=>({id:String(c.id??i+1),name:String(c.name??`عميل ${i+1}`),phone:String(c.phone||""),balance:Number(c.balance||0),notes:String(c.notes||""),transactions:Array.isArray(c.transactions)?c.transactions:[]}));save();$("status").textContent=`تم استيراد ${list.length} عميل.`;toast("تم استيراد البيانات بنجاح")}
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+  $("search").oninput=render;
+  $("rows").onclick=e=>{const del=e.target.dataset.delete, id=e.target.dataset.link;if(del){state.customers=state.customers.filter(c=>c.id!==del);save();toast("تم حذف سجل العميل")}if(id){selected=state.customers.find(c=>c.id===id);const packed=btoa(unescape(encodeURIComponent(JSON.stringify(selected)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");generated=`${location.href.split("#")[0]}#account=${packed}`;$("link-text").textContent=generated;$("link-panel").classList.remove("hidden");toast("تم توليد رابط العميل")}};
+  $("save").onclick=()=>{const id=$("cid").value.trim()||String(state.customers.length+101),name=$("name").value.trim();if(!name){toast("يرجى إدخال اسم العميل أولاً");return}const old=state.customers.findIndex(c=>c.id===id||c.name===name),record={id,name,phone:$("phone").value.trim(),balance:Number($("balance").value||0),notes:$("notes").value.trim(),transactions:old>=0?state.customers[old].transactions:[]};if(old>=0)state.customers[old]=record;else state.customers.push(record);save();toast("تم حفظ بيانات العميل: "+name)};
+  $("import").onclick=()=>{try{importText($("paste").value)}catch(e){$("status").textContent="فشل الاستيراد: "+e.message;toast("تعذر استيراد الملف")}};
+  $("backup").onchange=async e=>{const f=e.target.files[0];if(f){$("paste").value=await f.text();try{importText($("paste").value)}catch(err){$("status").textContent="فشل الاستيراد: "+err.message}}};
+  $("export").onclick=()=>{const blob=new Blob([JSON.stringify({site:"www.alhkym.com",owner:"عمر ناجي صالح على الحكيم",phone:"777080468",address:"العرافه",currency:state.currency,exportedAt:new Date().toISOString(),customers:state.customers},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alhkym-converted-debts.json";a.click();URL.revokeObjectURL(a.href)};
+  $("sample").onclick=()=>{state.customers=[{id:"1790341157987-7vh6py72l",name:"ود يحيى الحكيم ذي حريم",phone:"",balance:1800,notes:"مدين: 1500 - بقيت بترول وحوله / مدين: 300 - بقيه ال2000 اليوم",transactions:[{type:"debt",amount:1500,note:"بقيت بترول وحوله"},{type:"debt",amount:300,note:"بقيه ال2000 اليوم"}]}];save();toast("تم تحميل بيانات تجريبية")};
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(generated)}catch{const t=document.createElement("textarea");t.value=generated;document.body.append(t);t.select();document.execCommand("copy");t.remove()}toast("تم نسخ الرابط")};
+  $("preview").onclick=()=>selected&&showCustomer(selected);
+  try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&Array.isArray(saved.customers))state=saved}catch(e){toast("تعذر قراءة البيانات المحفوظة")}
+  render();const match=location.hash.match(/account=([^&]+)/);if(match){try{const token=match[1].replace(/-/g,"+").replace(/_/g,"/");const data=JSON.parse(decodeURIComponent(escape(atob(token))));if(data.c)state.currency=data.c;showCustomer(data)}catch{toast("تعذر قراءة رابط كشف الحساب")}}
+</script>
+</body>
+</html>
